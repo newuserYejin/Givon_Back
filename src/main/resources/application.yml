@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:oracle:thin:@//localhost:1521/XEPDB1
+    username: yejin
+    password: oracle1234
+    driver-class-name: oracle.jdbc.OracleDriver
+  output:
+    ansi:
+      enabled: ALWAYS
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+      enabled: true
+
+mybatis:
+  mapper-locations: classpath:/mappers/**/*.xml
+  type-aliases-package: com.example.app.domain
+  configuration:
+    map-underscore-to-camel-case: true
+    jdbc-type-for-null: 'VARCHAR'
+
+logging:
+  level:
+    com.example.app: debug
+
+app:
+  jwt:
+    secret: change-this-secret-key-to-a-long-random-value-change-this-secret-key
+    expiration-ms: 86400000
