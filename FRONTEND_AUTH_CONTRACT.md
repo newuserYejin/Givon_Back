@@ -1,5 +1,9 @@
 # 프론트엔드 인증 계약서
 
+이 파일은 Givon 백엔드와 프론트엔드가 공유하는 인증 API 계약의 원본입니다.
+인증 경로, 요청·응답 DTO, 오류 처리 또는 역할이 바뀌면 서버 구현과 프론트 호출을 대조해 이 파일을 갱신합니다.
+프론트 저장소의 동명 문서는 이전 참고본입니다.
+
 이 문서는 Spring Boot 백엔드의 인증 API를 프론트엔드에서 사용할 때 필요한 검증 규칙과 요청 형식을 정리한 문서입니다.
 
 ## 공통 정보
@@ -20,18 +24,18 @@
 ## 로그인 가능한 테스트 계정
 
 - 기부자
-  - 이메일: `donor@example.com`
-  - 비밀번호: `Donor123!`
+  - 이메일: `<TEST_EMAIL>`
+  - 비밀번호: `<TEST_PASSWORD>`
   - 역할: `DONOR`
 
 - 기관 관리자
-  - 이메일: `org@example.com`
-  - 비밀번호: `Org123!`
+  - 이메일: `<TEST_EMAIL>`
+  - 비밀번호: `<TEST_PASSWORD>`
   - 역할: `ORGANIZATION`
 
 - 플랫폼 관리자
-  - 이메일: `admin@example.com`
-  - 비밀번호: `Admin123!`
+  - 이메일: `<TEST_EMAIL>`
+  - 비밀번호: `<TEST_PASSWORD>`
   - 역할: `ADMIN`
 
 ## 프론트에서 같이 확인해야 할 입력 검증
@@ -86,8 +90,8 @@ export const authValidation = {
 ```json
 {
   "name": "홍길동",
-  "email": "donor@example.com",
-  "password": "Donor123!"
+  "email": "<TEST_EMAIL>",
+  "password": "<TEST_PASSWORD>"
 }
 ```
 
@@ -95,8 +99,8 @@ export const authValidation = {
 
 ```json
 {
-  "email": "donor@example.com",
-  "password": "Donor123!"
+  "email": "<TEST_EMAIL>",
+  "password": "<TEST_PASSWORD>"
 }
 ```
 
@@ -111,7 +115,7 @@ export const authValidation = {
     "user": {
       "id": 1,
       "name": "홍길동",
-      "email": "donor@example.com",
+      "email": "<TEST_EMAIL>",
       "role": "DONOR"
     }
   },
@@ -145,7 +149,7 @@ Authorization: Bearer {accessToken}
   "data": {
     "id": 1,
     "name": "홍길동",
-    "email": "donor@example.com",
+    "email": "<TEST_EMAIL>",
     "role": "DONOR"
   },
   "message": "Current user fetched"

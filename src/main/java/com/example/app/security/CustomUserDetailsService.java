@@ -21,7 +21,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         User user = userMapper.findByEmail(username);
-        if (user == null) {
+        if (user == null || !username.equals(user.getEmail())) {
             throw new UsernameNotFoundException("User not found: " + username);
         }
         return new CustomUserDetails(user);

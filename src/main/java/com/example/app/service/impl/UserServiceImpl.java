@@ -1,6 +1,7 @@
 package com.example.app.service.impl;
 
 import com.example.app.domain.User;
+import com.example.app.domain.exception.EmailAlreadyExistsException;
 import com.example.app.domain.exception.UserNotFoundException;
 import com.example.app.dto.UserCreateRequest;
 import com.example.app.dto.UserResponse;
@@ -8,6 +9,7 @@ import com.example.app.dto.UserResponseDto;
 import com.example.app.dto.UserUpdateRequest;
 import com.example.app.mapper.UserMapper;
 import com.example.app.service.UserService;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -64,12 +66,17 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public UserResponse updateUser(Long id, UserUpdateRequest request) {
         User user = findExistingUser(id);
+        String email = request.getEmail().trim();
         user.setName(request.getName());
-        user.setEmail(request.getEmail());
+        user.setEmail(email);
         user.setPhone(request.getPhone());
         user.setUpdatedAt(LocalDateTime.now());
 
-        userMapper.update(user);
+        try {
+            userMapper.update(user);
+        } catch (DuplicateKeyException ex) {
+            throw new EmailAlreadyExistsException(email);
+        }
         return toResponse(user);
     }
 

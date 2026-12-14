@@ -1,7 +1,6 @@
 package com.example.app.service.impl;
 
-import java.time.LocalDateTime;
-
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -48,19 +47,22 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public AuthUserResponse signup(AuthSignupRequest request) {
-        if (userMapper.findByEmail(request.getEmail()) != null) {
-            throw new EmailAlreadyExistsException(request.getEmail());
+        String email = request.getEmail().trim();
+        if (userMapper.findByEmail(email) != null) {
+            throw new EmailAlreadyExistsException(email);
         }
 
         User user = new User();
         user.setName(request.getName());
-        user.setEmail(request.getEmail());
+        user.setEmail(email);
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setRole(UserRole.DONOR.name());
 
-        System.out.println("user 정보 확인 : " + user.toString());
-
-        userMapper.insert(user);
+        try {
+            userMapper.insert(user);
+        } catch (DuplicateKeyException ex) {
+            throw new EmailAlreadyExistsException(email);
+        }
         return toAuthUserResponse(user);
     }
 
@@ -69,8 +71,6 @@ public class AuthServiceImpl implements AuthService {
     @Transactional(readOnly = true)
     public AuthLoginResponse login(AuthLoginRequest request) {
         Authentication authentication;
-
-        System.out.println("request확인 : " + request.toString());
 
         try {
             authentication = authenticationManager.authenticate(

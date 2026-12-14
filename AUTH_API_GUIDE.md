@@ -22,18 +22,18 @@
 아래 계정은 DB에 테스트 데이터를 넣었을 때 사용할 수 있는 로그인 정보입니다.
 
 - 기부자 계정
-  - 이메일: `donor@example.com`
-  - 비밀번호: `Donor123!`
+  - 이메일: `<TEST_EMAIL>`
+  - 비밀번호: `<TEST_PASSWORD>`
   - 역할: `DONOR`
 
 - 기관 관리자 계정
-  - 이메일: `org@example.com`
-  - 비밀번호: `Org123!`
+  - 이메일: `<TEST_EMAIL>`
+  - 비밀번호: `<TEST_PASSWORD>`
   - 역할: `ORGANIZATION`
 
 - 플랫폼 관리자 계정
-  - 이메일: `admin@example.com`
-  - 비밀번호: `Admin123!`
+  - 이메일: `<TEST_EMAIL>`
+  - 비밀번호: `<TEST_PASSWORD>`
   - 역할: `ADMIN`
 
 ## 인증 흐름
@@ -53,8 +53,8 @@
 ```json
 {
   "name": "홍길동",
-  "email": "donor@example.com",
-  "password": "Donor123!"
+  "email": "<TEST_EMAIL>",
+  "password": "<TEST_PASSWORD>"
 }
 ```
 
@@ -66,7 +66,7 @@
   "data": {
     "id": 1,
     "name": "홍길동",
-    "email": "donor@example.com",
+    "email": "<TEST_EMAIL>",
     "role": "DONOR"
   },
   "message": "Signup successful"
@@ -86,8 +86,8 @@
 
 ```json
 {
-  "email": "donor@example.com",
-  "password": "Donor123!"
+  "email": "<TEST_EMAIL>",
+  "password": "<TEST_PASSWORD>"
 }
 ```
 
@@ -102,7 +102,7 @@
     "user": {
       "id": 1,
       "name": "홍길동",
-      "email": "donor@example.com",
+      "email": "<TEST_EMAIL>",
       "role": "DONOR"
     }
   },
@@ -133,7 +133,7 @@ Authorization: Bearer {accessToken}
   "data": {
     "id": 1,
     "name": "홍길동",
-    "email": "donor@example.com",
+    "email": "<TEST_EMAIL>",
     "role": "DONOR"
   },
   "message": "Current user fetched"
@@ -156,8 +156,8 @@ const response = await fetch("http://localhost:8080/api/auth/login", {
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    email: "donor@example.com",
-    password: "Donor123!",
+    email: "<TEST_EMAIL>",
+    password: "<TEST_PASSWORD>",
   }),
 });
 

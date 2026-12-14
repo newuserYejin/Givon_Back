@@ -54,10 +54,11 @@
             created_at,
             updated_at
         FROM users
-        WHERE email = #{email}
+        WHERE LOWER(TRIM(email)) = LOWER(TRIM(#{email}))
     </select>
 
-    <insert id="insert" parameterType="com.example.app.domain.User">
+    <insert id="insert" parameterType="com.example.app.domain.User"
+            useGeneratedKeys="true" keyProperty="id" keyColumn="ID">
         INSERT INTO users (
             name,
             email,
